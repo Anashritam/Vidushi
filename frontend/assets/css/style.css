@@ -1,0 +1,665 @@
+/* ===========================
+   Vidushi Global Styles (Updated)
+   =========================== */
+
+/* Design Tokens */
+:root {
+  --deep-space: #0a0c17;
+  --cosmic-purple: #3d1292;
+  --neon-teal: #5ef4d6;
+  --stardust: #b4b2f5;
+  --nova-pink: #ff61d2;
+  --moonlight: rgba(255,255,255,0.1);
+
+  /* New tokens */
+  --nebula: rgba(10,12,23,0.6);
+  --surface-01: rgba(255,255,255,0.03);
+  --surface-02: rgba(255,255,255,0.05);
+  --surface-03: rgba(11,12,16,0.4);
+  --teal-border-10: rgba(94, 244, 214, 0.1);
+  --teal-border-20: rgba(94, 244, 214, 0.2);
+  --pink-bg-10: rgba(255,97,210,0.1);
+  --glass-blur: 15px;
+
+  /* Spacing */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+
+  /* Radii */
+  --radius-10: 10px;
+  --radius-15: 15px;
+  --radius-20: 20px;
+  --radius-25: 25px;
+  --radius-30: 30px;
+
+  /* Shadows */
+  --shadow-soft: 0 8px 32px rgba(0,0,0,0.1);
+  --shadow-card: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Global Reset & Typography */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Sans Devanagari","Poppins",system-ui,sans-serif;
+}
+
+body {
+  background: linear-gradient(160deg, var(--deep-space) 0%, var(--cosmic-purple) 100%);
+  color: var(--stardust);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Utility: visually hidden (for a11y text) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 1px, 1px);
+  white-space: nowrap; border: 0;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-02);
+  backdrop-filter: blur(var(--glass-blur));
+  border-radius: 30px;
+  padding: 1rem 2rem;
+  display: flex;
+  gap: 2rem;
+  box-shadow: var(--shadow-soft);
+  z-index: 1000;
+}
+
+.nav-link {
+  color: var(--stardust);
+  text-decoration: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, var(--neon-teal), transparent);
+  border-radius: inherit;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.nav-link:hover::before {
+  opacity: 0.2;
+}
+
+.nav-link.active {
+  color: var(--neon-teal);
+  background: rgba(94,244,214,0.08);
+}
+
+/* Focus styles (keyboard accessibility) */
+.nav-link:focus-visible,
+.action-btn:focus-visible,
+.cyber-button:focus-visible,
+.feature-card:focus-within,
+.method-card:focus-visible,
+.rule-header:focus-visible,
+.timeline-item:focus-visible {
+  outline: 2px solid var(--neon-teal);
+  outline-offset: 2px;
+}
+
+/* Main container */
+.main-container {
+  max-width: 1200px;
+  margin: 100px auto 0;
+  padding: 2rem;
+}
+
+/* Matrix title style (landing) */
+.matrix-text {
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 10px rgba(94, 244, 214, 0.3);
+}
+
+/* Generic Card utilities */
+.card {
+  background: var(--surface-01);
+  backdrop-filter: blur(var(--glass-blur));
+  border-radius: var(--radius-20);
+  border: 1px solid var(--teal-border-10);
+  padding: var(--sp-8);
+}
+
+.card-hover {
+  transition: all 0.3s;
+  border: 1px solid transparent;
+}
+.card-hover:hover {
+  border-color: var(--neon-teal);
+  transform: translateY(-5px);
+}
+
+/* Word Cards (Translate analysis) */
+.word-card {
+  background: var(--surface-01);
+  border-radius: var(--radius-15);
+  padding: 1.5rem;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+}
+.word-card:hover {
+  border-color: var(--neon-teal);
+  transform: translateY(-3px);
+}
+.word-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.sanskrit-word {
+  color: var(--neon-teal);
+  font-size: 1.2rem;
+}
+.word-type {
+  color: var(--nova-pink);
+  font-size: 0.9rem;
+  background: var(--pink-bg-10);
+  padding: 0.3rem 0.8rem;
+  border-radius: 10px;
+}
+.word-details .detail {
+  color: var(--stardust);
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin: 0.3rem 0;
+}
+
+/* Timeline (History) */
+.timeline-item {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.timeline-item.expanded {
+  transform: scale(1.02);
+  background: var(--surface-02);
+}
+.timeline-item.expanded .timeline-content {
+  grid-template-columns: 1fr;
+}
+.timeline-item h4 {
+  color: var(--neon-teal);
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+.action-btn i {
+  margin-right: 0.5rem;
+}
+
+/* Grammar visuals */
+.visual-text {
+  color: var(--neon-teal);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.visual-desc {
+  color: var(--stardust);
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+.sanskrit-rule {
+  border-left: 3px solid var(--nova-pink);
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+}
+
+/* Soft glow animation for visual cards */
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 10px rgba(94, 244, 214, 0.1); }
+  50% { box-shadow: 0 0 20px rgba(94, 244, 214, 0.2); }
+  100% { box-shadow: 0 0 10px rgba(94, 244, 214, 0.1); }
+}
+.visual-card {
+  animation: glowPulse 3s infinite;
+}
+
+/* CTA section (Home) */
+.cta-section {
+  text-align: center;
+  margin: 5rem 0;
+}
+.cta-card {
+  background: linear-gradient(135deg,
+    rgba(94, 244, 214, 0.1) 0%,
+    rgba(255, 97, 210, 0.1) 100%);
+  border-radius: var(--radius-25);
+  padding: 4rem 2rem;
+  border: 1px solid var(--teal-border-20);
+  box-shadow: var(--shadow-soft);
+}
+.cyber-button {
+  background: var(--nebula);
+  border: 2px solid var(--neon-teal);
+  color: var(--neon-teal);
+  padding: 1rem 3rem;
+  border-radius: var(--radius-30);
+  font-size: 1.1rem;
+  margin-top: 2rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.cyber-button:hover {
+  background: rgba(94, 244, 214, 0.1);
+  letter-spacing: 1px;
+}
+
+/* Auth page additions */
+.divider {
+  position: relative;
+  color: var(--stardust);
+  margin: 2rem 0;
+  opacity: 0.8;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 45%;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+/* Inputs (shared) */
+input, textarea {
+  font-family: inherit;
+}
+.auth-input,
+.search-input,
+.sanskrit-input {
+  background: var(--surface-03);
+  border: 1px solid var(--cosmic-purple);
+  color: var(--stardust);
+  border-radius: var(--radius-15);
+}
+.auth-input:focus,
+.search-input:focus,
+.sanskrit-input:focus {
+  border-color: var(--neon-teal);
+  box-shadow: 0 0 15px rgba(94, 244, 214, 0.2);
+  outline: none;
+}
+
+/* Translate page specifics aligned with tokens */
+.sanskrit-input {
+  width: 100%;
+  height: 400px;
+  padding: 2rem;
+  color: var(--neon-teal);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  border: 2px solid var(--cosmic-purple);
+  border-radius: 20px;
+  transition: all 0.3s;
+}
+
+.translation-output {
+  background: var(--surface-03);
+  border-radius: 20px;
+  padding: 2rem;
+  height: 400px;
+  overflow-y: auto;
+  position: relative;
+}
+.output-text {
+  color: var(--stardust);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* History chips and buttons alignment with tokens */
+.timeline-date {
+  color: var(--nova-pink);
+  font-size: 0.9rem;
+  background: var(--pink-bg-10);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+}
+.action-btn {
+  background: var(--surface-02);
+  border: 1px solid var(--cosmic-purple);
+  color: var(--stardust);
+  padding: 0.5rem 1.5rem;
+  border-radius: var(--radius-15);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.action-btn:hover {
+  border-color: var(--neon-teal);
+  color: var(--neon-teal);
+}
+
+/* Responsive Layouts */
+@media (max-width: 1024px) {
+  .main-container { padding: var(--sp-6); }
+}
+
+@media (max-width: 768px) {
+  /* Common two-column areas should stack */
+  .translation-io,
+  .timeline-content {
+    grid-template-columns: 1fr !important;
+    gap: var(--sp-6);
+  }
+  .input-methods,
+  .features-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .navbar { gap: 1rem; padding: 0.75rem 1.25rem; }
+}
+
+@media (max-width: 480px) {
+  .navbar { backdrop-filter: blur(8px); }
+}
+
+/* Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+/* Search & Filters layout */
+.search-filter {
+  background: var(--surface-01);
+  border-radius: var(--radius-20);
+  padding: 2rem;
+  margin-bottom: 3rem;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr auto;
+  gap: 1rem 1.25rem;
+  align-items: end;
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--teal-border-10);
+}
+
+/* Fields and actions alignment */
+.sf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sf-actions {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* Make inputs visually consistent and full-width */
+.search-filter .search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-15);
+  background: var(--surface-03);
+  border: 1px solid var(--cosmic-purple);
+  color: var(--stardust);
+}
+
+/* Button height aligns with inputs */
+.search-filter .action-btn {
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+  padding: 0 1rem;
+}
+
+/* Responsive behavior */
+@media (max-width: 1024px) {
+  .search-filter {
+    grid-template-columns: 1.2fr 1fr auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-filter {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+  .sf-actions {
+    justify-content: stretch;
+  }
+  .search-filter .action-btn {
+    width: 100%;
+  }
+}
+/* ===========================
+   Blogs Page Styles (Redesigned)
+   =========================== */
+
+/* Container alignment and breathing space */
+.blogs-page {
+  /* Add this class to <main> or a wrapping div on blogs.html if needed */
+  max-width: 1200px;
+  margin: 100px auto 0;         /* matches other pages with fixed navbar */
+  padding: 2rem;                 /* consistent inner padding */
+}
+
+/* Page Heading: centered, larger, consistent with site */
+.blogs-header {
+  text-align: center;
+  margin: 0 auto 2.5rem;
+  padding: 2rem 1.25rem;
+  background: var(--surface-01);
+  border: 1px solid var(--teal-border-10);
+  border-radius: var(--radius-25);
+  backdrop-filter: blur(var(--glass-blur));
+  max-width: 980px;              /* keep a comfortable reading width */
+}
+
+.blogs-header h2 {
+  font-family: "Noto Serif Devanagari","Source Serif 4",serif;
+  color: var(--neon-teal);
+  font-size: 2.6rem;             /* bigger than before */
+  letter-spacing: 0.3px;
+  margin-bottom: 0.6rem;
+  text-shadow: 0 0 10px rgba(94, 244, 214, 0.25);
+}
+
+.blogs-subtitle {
+  opacity: 0.95;
+  color: var(--stardust);
+  font-size: 1.05rem;
+}
+
+/* Toolbar: centered content, inner spacing with side gutters */
+.blogs-toolbar {
+  background: var(--surface-01);
+  border: 1px solid var(--teal-border-10);
+  border-radius: var(--radius-20);
+  padding: 1.25rem 1.5rem;
+  margin: 0 auto 2rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr auto; /* search a bit wider */
+  gap: 0.9rem 1.1rem;
+  align-items: end;
+  backdrop-filter: blur(var(--glass-blur));
+  max-width: 1100px;             /* side gaps like other pages */
+}
+
+.blogs-toolbar .search-input,
+.blogs-toolbar .select-input {
+  height: 44px;
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--radius-15);
+  background: var(--surface-03);
+  border: 1px solid var(--cosmic-purple);
+  color: var(--stardust);
+  width: 100%;
+}
+
+.blogs-toolbar .action-btn {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1rem;
+  white-space: nowrap;
+}
+
+/* Grid and Cards: show exactly 2 posts per row on desktop,
+   1 on smaller screens. Keep centered width and side padding. */
+.blogs-grid {
+  margin: 0 auto;
+  max-width: 1100px;            /* creates left/right breathing room */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* exactly 2 per row */
+  gap: 1.5rem;                  /* a bit more space between cards */
+}
+
+.blog-card {
+  background: var(--surface-01);
+  border: 1px solid var(--teal-border-10);
+  border-radius: var(--radius-20);
+  padding: 1.5rem;              /* roomier padding */
+  transition: all 0.3s;
+  backdrop-filter: blur(var(--glass-blur));
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12); /* subtle elevation */
+}
+
+.blog-card:hover {
+  border-color: var(--neon-teal);
+  transform: translateY(-4px);
+}
+
+.blog-meta {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.92rem;
+  opacity: 0.95;
+}
+
+.blog-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--teal-border-10);
+  background: rgba(255,255,255,0.04);
+}
+
+.blog-title {
+  color: var(--neon-teal);
+  font-size: 1.22rem;           /* slightly larger for hierarchy */
+  line-height: 1.35;
+}
+
+.blog-excerpt {
+  color: var(--stardust);
+  opacity: 0.95;
+  font-size: 1rem;
+}
+
+.blog-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.blog-link {
+  color: var(--neon-teal);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: color 0.2s;
+}
+
+.blog-link:hover,
+.blog-link:focus-visible {
+  color: var(--nova-pink);
+  outline: none;
+}
+
+/* Responsive rules:
+   - Keep centered layout
+   - Reduce to single column on tablets/phones
+   - Toolbar stacks nicely */
+@media (max-width: 1024px) {
+  .blogs-toolbar {
+    grid-template-columns: 1fr 1fr 1fr;
+    max-width: 980px;
+  }
+  .blogs-toolbar .action-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: center;
+  }
+  .blogs-grid {
+    max-width: 980px;
+    grid-template-columns: 1fr; /* show 1 per row on medium screens */
+  }
+}
+
+@media (max-width: 640px) {
+  .blogs-toolbar {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+  .blogs-header {
+    padding: 1.5rem 1rem;
+  }
+  .blogs-header h2 {
+    font-size: 2.2rem;
+  }
+  .blogs-grid {
+    max-width: 100%;
+    gap: 1.25rem;
+  }
+}
+.blogs-intro {
+  max-width: 900px;
+  margin: 1.25rem auto 0;
+  color: var(--stardust);
+  opacity: 0.92;
+  line-height: 1.75;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .blogs-intro { 
+    font-size: 1rem; 
+    line-height: 1.65;
+  }
+}

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>विदुषी</title>
+
+  <!-- Fonts (Devanagari + Latin) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+
+  <style>
+    /* Page-specific minimal styles (moved most to style.css) */
+
+    .hero-section {
+      text-align: center;
+      padding: 4rem 0;
+      position: relative;
+    }
+
+    .logo-container {
+      margin: 3rem 0;
+      position: relative;
+      display: inline-block;
+    }
+
+    .logo {
+      width: 200px;
+      height: 200px;
+      background: url('assets/img/logo1.png') center/contain no-repeat;
+      margin: 0 auto;
+      position: relative;
+      filter: drop-shadow(0 0 20px rgba(94, 244, 214, 0.3));
+    }
+
+    .logo-glow {
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      background: radial-gradient(circle, rgba(94, 244, 214, 0.2) 0%, transparent 70%);
+      top: -10%;
+      left: -10%;
+      animation: pulse 3s infinite;
+    }
+
+    .tagline {
+      color: var(--stardust);
+      font-size: 1.5rem;
+      margin: 1rem 0;
+      opacity: 0.9;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 4rem 0;
+    }
+
+    .feature-card { /* use card + hover utilities */
+      background: var(--surface-01);
+      backdrop-filter: blur(var(--glass-blur));
+      border-radius: var(--radius-25);
+      padding: 2rem;
+      border: 1px solid var(--teal-border-10);
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--neon-teal);
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--nova-pink);
+      margin-bottom: 1rem;
+    }
+
+    .how-it-works {
+      background: rgba(11, 12, 16, 0.4);
+      border-radius: var(--radius-25);
+      padding: 3rem;
+      margin: 4rem 0;
+    }
+
+    .step-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .step-card {
+      padding: 2rem;
+      border-left: 3px solid var(--neon-teal);
+      position: relative;
+      background: var(--surface-01);
+      border-radius: var(--radius-20);
+    }
+
+    .step-number {
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      background: var(--deep-space);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neon-teal);
+      font-weight: bold;
+      border: 1px solid var(--teal-border-20);
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(1.1); }
+      100% { opacity: 0.6; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating background glows -->
+  <div class="floating-glow glow-1"></div>
+  <div class="floating-glow glow-2"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Primary">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="blogs.html" class="nav-link">Prabodhan</a>
+    <a href="translate.html" class="nav-link">Translate</a>
+    <a href="history.html" class="nav-link">History</a>
+    <a href="grammar.html" class="nav-link">Grammar</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="signin.html" class="nav-link">Sign In</a>
+  </nav>
+
+  <div class="main-container">
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="site-title">
+      <div class="logo-container" aria-hidden="true">
+        <div class="logo-glow"></div>
+        <div class="logo"></div>
+      </div>
+      <h1 id="site-title" class="matrix-text"><span lang="sa">विदुषी</span></h1>
+      <p class="tagline">Bridging Ancient Wisdom with Modern Technology</p>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-grid" aria-labelledby="features-title">
+      <h2 id="features-title" class="visually-hidden">Features</h2>
+
+      <article class="feature-card" role="article">
+        <i class="fas fa-universal-access feature-icon" aria-hidden="true"></i>
+        <h3>Modern Interface</h3>
+        <p>Intuitive design with traditional aesthetics for seamless Sanskrit interaction</p>
+      </article>
+
+      <article class="feature-card" role="article">
+        <i class="fas fa-brain feature-icon" aria-hidden="true"></i>
+        <h3>AI-Powered Analysis</h3>
+        <p>Advanced NLP models for accurate translations and grammatical breakdowns</p>
+      </article>
+
+      <article class="feature-card" role="article">
+        <i class="fas fa-history feature-icon" aria-hidden="true"></i>
+        <h3>Historical Context</h3>
+        <p>Access to classical commentaries and modern interpretations</p>
+      </article>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" aria-labelledby="how-title">
+      <h2 id="how-title">How It Works</h2>
+      <div class="step-container">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h4>Input Your Text</h4>
+          <p>Choose from multiple input methods - type, upload, or scan</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h4>Advanced Processing</h4>
+          <p>Our AI analyzes grammar, context, and historical usage</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h4>Get Insights</h4>
+          <p>Receive translation, breakdown, and cultural context</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="cta-card card">
+        <h2 id="cta-title">Begin Your Sanskrit Journey</h2>
+        <p>Start exploring ancient texts with modern tools</p>
+        <button class="cyber-button" aria-label="Start translating Sanskrit to English" onclick="location.href='translate.html'">
+          Start Translating <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>

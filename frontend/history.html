@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>विदुषी</title>
+
+  <!-- Fonts (Devanagari + Latin) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/style.css"/>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+
+  <style>
+    /* Page-specific minimal styles (most consolidated in style.css) */
+
+    .history-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .history-header h2 {
+      color: var(--neon-teal);
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-container {
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    .timeline-item {
+      background: var(--surface-01);
+      backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--teal-border-10);
+      border-radius: var(--radius-20);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .timeline-item:hover {
+      border-color: var(--neon-teal);
+      transform: translateX(10px);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .timeline-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .original-text {
+      color: var(--neon-teal);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .translated-text {
+      color: var(--stardust);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .timeline-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .search-filter {
+      background: var(--surface-01);
+      border-radius: var(--radius-20);
+      padding: 2rem;
+      margin-bottom: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--teal-border-10);
+    }
+
+    @media (max-width: 768px) {
+      .timeline-content { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating background glows -->
+  <div class="floating-glow glow-1"></div>
+  <div class="floating-glow glow-2"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Primary">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="blogs.html" class="nav-link">Prabodhan</a>
+    <a href="translate.html" class="nav-link">Translate</a>
+    <a href="history.html" class="nav-link">History</a>
+    <a href="grammar.html" class="nav-link">Grammar</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="signin.html" class="nav-link">Sign In</a>
+  </nav>
+
+  <div class="main-container">
+    <header class="history-header">
+      <h2>Translation History</h2>
+      <p>Review your previous translations and analyses</p>
+    </header>
+
+<!-- Search & Filters -->
+<section class="search-filter" aria-labelledby="search-filter-title">
+  <h3 id="search-filter-title" class="visually-hidden">Search and filter translations</h3>
+
+  <div class="sf-field">
+    <label class="visually-hidden" for="search-translations">Search translations</label>
+    <input
+      id="search-translations"
+      type="text"
+      class="search-input"
+      placeholder="Search translations..."
+      aria-label="Search translations"
+    />
+  </div>
+
+  <div class="sf-field">
+    <label class="visually-hidden" for="filter-date">Filter by date</label>
+    <input
+      id="filter-date"
+      type="date"
+      class="search-input"
+      aria-label="Filter by date"
+    />
+  </div>
+
+  <div class="sf-actions">
+    <button id="filter-button" class="action-btn" type="button" aria-label="Apply filters">
+      <i class="fas fa-filter" aria-hidden="true"></i> Filter Results
+    </button>
+  </div>
+</section>
+
+
+    <!-- Timeline -->
+    <section class="timeline-container" aria-labelledby="timeline-title">
+      <h3 id="timeline-title" class="visually-hidden">Past translations</h3>
+
+      <!-- Timeline Item 1 -->
+      <article class="timeline-item" tabindex="0" aria-expanded="false">
+        <div class="timeline-header">
+          <h4 class="original-text"><span lang="sa">अहं ब्रवीमि</span></h4>
+          <time class="timeline-date" datetime="2023-08-20">2023-08-20</time>
+        </div>
+        <div class="timeline-content">
+          <div class="original-text">
+            <h5>Sanskrit Original</h5>
+            <p><span lang="sa">अहं ब्रवीमि</span></p>
+          </div>
+          <div class="translated-text">
+            <h5>English Translation</h5>
+            <p>I am speaking</p>
+          </div>
+        </div>
+        <div class="timeline-actions">
+          <button class="action-btn" type="button">
+            <i class="fas fa-redo" aria-hidden="true"></i> Re-translate
+          </button>
+          <button class="action-btn" type="button">
+            <i class="fas fa-trash" aria-hidden="true"></i> Delete
+          </button>
+        </div>
+      </article>
+
+      <!-- Timeline Item 2 -->
+      <article class="timeline-item" tabindex="0" aria-expanded="false">
+        <div class="timeline-header">
+          <h4 class="original-text"><span lang="sa">धर्मो रक्षति रक्षितः</span></h4>
+          <time class="timeline-date" datetime="2023-08-19">2023-08-19</time>
+        </div>
+        <div class="timeline-content">
+          <div class="original-text">
+            <h5>Sanskrit Original</h5>
+            <p><span lang="sa">धर्मो रक्षति रक्षितः</span></p>
+          </div>
+          <div class="translated-text">
+            <h5>English Translation</h5>
+            <p>Dharma protects those who protect it</p>
+          </div>
+        </div>
+        <div class="timeline-actions">
+          <button class="action-btn" type="button">
+            <i class="fas fa-redo" aria-hidden="true"></i> Re-translate
+          </button>
+          <button class="action-btn" type="button">
+            <i class="fas fa-trash" aria-hidden="true"></i> Delete
+          </button>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/script.js" defer></script>
+  <script>
+    // Page bootstrap to ensure interactions work if global init didn't bind yet
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = document.querySelectorAll('.timeline-item');
+
+      function toggle(item) {
+        const expanded = item.classList.toggle('expanded');
+        item.setAttribute('aria-expanded', String(expanded));
+      }
+
+      items.forEach(item => {
+        if (!item.dataset.bound) {
+          item.dataset.bound = 'true';
+          item.addEventListener('click', (e) => {
+            const target = e.target;
+            // Ignore clicks on action buttons
+            if (target.closest('.action-btn')) return;
+            toggle(item);
+          });
+          item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggle(item);
+            }
+          });
+        }
+      });
+
+      // Search + Date filter
+      const search = document.getElementById('search-translations');
+      const date = document.getElementById('filter-date');
+      const button = document.getElementById('filter-button');
+
+      function applyFilters() {
+        const term = (search?.value || '').toLowerCase();
+        const selectedDate = (date?.value || ''); // yyyy-mm-dd or ''
+
+        items.forEach(item => {
+          const text = item.innerText.toLowerCase();
+          const timeEl = item.querySelector('time[datetime]');
+          const itemDate = timeEl ? timeEl.getAttribute('datetime') : '';
+
+          const matchesText = term ? text.includes(term) : true;
+          const matchesDate = selectedDate ? itemDate === selectedDate : true;
+
+          item.style.display = (matchesText && matchesDate) ? 'block' : 'none';
+        });
+      }
+
+      if (search && !search.dataset.bound) {
+        search.dataset.bound = 'true';
+        search.addEventListener('input', applyFilters);
+      }
+      if (date && !date.dataset.bound) {
+        date.dataset.bound = 'true';
+        date.addEventListener('change', applyFilters);
+      }
+      if (button && !button.dataset.bound) {
+        button.dataset.bound = 'true';
+        button.addEventListener('click', applyFilters);
+      }
+    });
+  </script>
+</body>
+</html>

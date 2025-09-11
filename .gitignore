@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+.env.local
+*.env.*
+
+# SQLite dev database
+dev.db
+dev.db-*
+
+# Alembic cache
+app/db/migrations/*/cache/
+
+# Model cache
+models/
+*.bin
+*.onnx
+*.safetensors
+
+# PyTorch
+*.pth
+*.pt
+
+# Transformers cache
+transformers_cache/

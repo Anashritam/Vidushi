@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>विदुषी</title>
+
+  <!-- Fonts (Devanagari + Latin) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/style.css"/>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+
+  <style>
+    /* Page-specific minimal styles (most consolidated in style.css) */
+
+    .about-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .about-header h2 {
+      color: var(--neon-teal);
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mission-statement {
+      background: var(--surface-01);
+      backdrop-filter: blur(var(--glass-blur));
+      border-radius: var(--radius-25);
+      padding: 2rem;
+      margin-bottom: 3rem;
+      border: 1px solid var(--teal-border-20);
+      position: relative;
+      overflow: hidden;
+    }
+    .mission-statement::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(94, 244, 214, 0.05), transparent);
+      transform: rotate(45deg);
+      animation: hologram 15s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes hologram {
+      0% { transform: rotate(45deg) translateX(0); }
+      100% { transform: rotate(45deg) translateX(10%); }
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .team-card {
+      background: rgba(11, 12, 16, 0.4);
+      border-radius: var(--radius-20);
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+    .team-card:hover {
+      border-color: var(--neon-teal);
+      transform: translateY(-5px);
+    }
+
+    .member-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1.25rem;
+      background: var(--cosmic-purple);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 3px rgba(94, 244, 214, 0.15) inset;
+    }
+    .member-photo::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: conic-gradient(from 0deg, var(--neon-teal), var(--nova-pink), var(--neon-teal));
+      border-radius: 50%;
+      z-index: -1;
+      animation: rotate 4s linear infinite;
+      filter: blur(6px);
+    }
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .member-desc {
+      opacity: 0.9;
+    }
+
+    .contact-section {
+      background: var(--surface-01);
+      border-radius: var(--radius-25);
+      padding: 2rem;
+      margin-top: 3rem;
+      text-align: center;
+      border: 1px solid var(--teal-border-10);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(94, 244, 214, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      color: var(--stardust);
+      border: 1px solid var(--teal-border-10);
+    }
+    .social-link:hover,
+    .social-link:focus-visible {
+      background: var(--neon-teal);
+      color: var(--deep-space);
+      transform: translateY(-2px) scale(1.05);
+      outline: none;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      .about-header h2 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating background glows -->
+  <div class="floating-glow glow-1"></div>
+  <div class="floating-glow glow-2"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Primary">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="blogs.html" class="nav-link">Prabodhan</a>
+    <a href="translate.html" class="nav-link">Translate</a>
+    <a href="history.html" class="nav-link">History</a>
+    <a href="grammar.html" class="nav-link">Grammar</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="signin.html" class="nav-link">Sign In</a>
+  </nav>
+
+  <main class="main-container">
+    <header class="about-header">
+      <h2>Our Dharma</h2>
+      <p>Preserving Sanskrit through modern technology</p>
+    </header>
+
+    <section class="mission-statement" aria-labelledby="mission-title">
+      <h3 id="mission-title"><span lang="sa">विद्याधनं सर्वधनप्रधानम्</span></h3>
+      <p>"Knowledge is the supreme wealth" — Our mission is to make Sanskrit accessible</p>
+    </section>
+
+    <section class="team-grid" aria-labelledby="team-title">
+      <h3 id="team-title" class="visually-hidden">Team</h3>
+
+      <article class="team-card" aria-labelledby="member-1-name">
+        <div class="member-photo" role="img" aria-label="Portrait placeholder"></div>
+        <h4 id="member-1-name">Dr. Sanskriti Sharma</h4>
+        <p>Lead Linguist</p>
+        <div class="member-desc">PhD in Classical Sanskrit</div>
+      </article>
+
+      <article class="team-card" aria-labelledby="member-2-name">
+        <div class="member-photo" role="img" aria-label="Portrait placeholder"></div>
+        <h4 id="member-2-name">Rajeev Patel</h4>
+        <p>AI Developer</p>
+        <div class="member-desc">Neural Networks Specialist</div>
+      </article>
+
+      <article class="team-card" aria-labelledby="member-3-name">
+        <div class="member-photo" role="img" aria-label="Portrait placeholder"></div>
+        <h4 id="member-3-name">Ananya Desai</h4>
+        <p>UI/UX Designer</p>
+        <div class="member-desc">Digital Experience Architect</div>
+      </article>
+    </section>
+
+    <section class="contact-section" aria-labelledby="contact-title">
+      <h3 id="contact-title">Connect With Us</h3>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="GitHub">
+          <i class="fab fa-github" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="social-link" aria-label="Twitter">
+          <i class="fab fa-twitter" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="social-link" aria-label="Email">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="assets/js/script.js" defer></script>
+  <script>
+    // Animate team cards on scroll (fallback if global init didn't bind yet)
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.team-card');
+      if (!cards.length) return;
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      cards.forEach(card => {
+        if (card.dataset.animated) return;
+        card.dataset.animated = 'true';
+        card.style.opacity = 0;
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'all 0.4s ease-out';
+        io.observe(card);
+      });
+    });
+  </script>
+</body>
+</html>

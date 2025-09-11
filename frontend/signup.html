@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>विदुषी · Sign Up</title>
+
+  <!-- Fonts (Devanagari + Latin) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/style.css"/>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+
+  <style>
+    /* Page-specific minimal styles (most styles consolidated in style.css) */
+    .auth-container {
+      max-width: 520px;
+      margin: 120px auto 40px;
+      padding: 2rem;
+      background: var(--surface-01);
+      backdrop-filter: blur(var(--glass-blur));
+      border-radius: var(--radius-25);
+      border: 1px solid var(--teal-border-20);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .auth-header h2 {
+      color: var(--neon-teal);
+      margin-bottom: 0.35rem;
+    }
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .input-group label {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+    .auth-input {
+      background: rgba(11, 12, 16, 0.4);
+      border: 1px solid var(--cosmic-purple);
+      color: var(--stardust);
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-15);
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    .auth-input:focus {
+      border-color: var(--neon-teal);
+      box-shadow: 0 0 15px rgba(94, 244, 214, 0.2);
+      outline: none;
+    }
+    .password-hint {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+    .auth-button {
+      background: linear-gradient(90deg, var(--neon-teal), var(--nova-pink));
+      color: var(--deep-space);
+      border: none;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-15);
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .auth-button:hover,
+    .auth-button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(94, 244, 214, 0.3);
+      outline: none;
+    }
+    .social-auth {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+    .google-btn {
+      background: var(--surface-02);
+      border: 1px solid var(--cosmic-purple);
+      color: var(--stardust);
+      padding: 0.9rem 1.25rem;
+      border-radius: var(--radius-15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .google-btn:hover,
+    .google-btn:focus-visible {
+      border-color: var(--neon-teal);
+      transform: translateY(-2px);
+      outline: none;
+    }
+    .auth-links {
+      margin-top: 1.25rem;
+      text-align: center;
+      opacity: 0.95;
+    }
+    .auth-links a {
+      color: var(--stardust);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.3s;
+    }
+    .auth-links a:hover,
+    .auth-links a:focus-visible {
+      color: var(--neon-teal);
+      outline: none;
+    }
+    #auth-errors {
+      margin-bottom: 0.75rem;
+    }
+    .strength {
+      height: 6px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .strength > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--nova-pink);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating background glows -->
+  <div class="floating-glow glow-1"></div>
+  <div class="floating-glow glow-2"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Primary">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="blogs.html" class="nav-link">Prabodhan</a>
+    <a href="translate.html" class="nav-link">Translate</a>
+    <a href="history.html" class="nav-link">History</a>
+    <a href="grammar.html" class="nav-link">Grammar</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="signup.html" class="nav-link">Sign Up</a>
+  </nav>
+
+  <main class="auth-container">
+    <header class="auth-header">
+      <h2>Create <span lang="sa">विदुषी</span> Account</h2>
+      <p>Start your Sanskrit journey today</p>
+    </header>
+
+    <!-- Error region for a11y -->
+    <div id="auth-errors" role="alert" aria-live="assertive"></div>
+
+    <form class="auth-form" novalidate>
+      <div class="input-group">
+        <label for="name">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          class="auth-input"
+          placeholder="Enter your name"
+          required
+          autocomplete="name"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          class="auth-input"
+          placeholder="name@example.com"
+          required
+          autocomplete="email"
+          aria-describedby="email-help"
+        />
+        <small id="email-help" class="visually-hidden">Enter a valid email address</small>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          class="auth-input"
+          placeholder="••••••••"
+          required
+          autocomplete="new-password"
+          aria-describedby="password-hint"
+        />
+        <small id="password-hint" class="password-hint">At least 8 characters</small>
+        <div class="strength" aria-hidden="true"><span id="strength-bar"></span></div>
+      </div>
+
+      <div class="input-group">
+        <label for="confirm-password">Confirm Password</label>
+        <input
+          type="password"
+          id="confirm-password"
+          class="auth-input"
+          placeholder="••••••••"
+          required
+          autocomplete="new-password"
+        />
+      </div>
+
+      <button type="submit" class="auth-button">
+        <i class="fas fa-user-plus" aria-hidden="true"></i> Create Account
+      </button>
+    </form>
+
+    <div class="social-auth">
+      <p class="divider">or sign up with</p>
+      <button class="google-btn" type="button" aria-label="Sign up with Google">
+        <i class="fab fa-google" aria-hidden="true"></i>
+        <span>Google</span>
+      </button>
+    </div>
+
+    <div class="auth-links">
+      <p>Already have an account? <a href="signin.html">Sign In</a></p>
+      <p><a href="#">Terms of Service</a> • <a href="#">Privacy Policy</a></p>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="assets/js/script.js" defer></script>
+  <script>
+    // Page bootstrap: enhanced validation & password strength (fallback if global init didn't bind yet)
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.querySelector('.auth-form');
+      if (!form || form.dataset.bound) return;
+      form.dataset.bound = 'true';
+
+      const nameEl = document.getElementById('name');
+      const emailEl = document.getElementById('email');
+      const passwordEl = document.getElementById('password');
+      const confirmEl = document.getElementById('confirm-password');
+      const strengthBar = document.getElementById('strength-bar');
+
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/i;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearAuthErrors();
+
+        // Basic required checks
+        if (!nameEl.value.trim()) return fail('Please enter your full name', nameEl);
+        if (!emailEl.value.trim()) return fail('Please enter your email address', emailEl);
+        if (!emailRe.test(emailEl.value)) return fail('Please enter a valid email address', emailEl);
+        if (!passwordEl.value) return fail('Please enter a password', passwordEl);
+        if (passwordEl.value.length < 8) return fail('Password must be at least 8 characters', passwordEl);
+        if (!confirmEl.value) return fail('Please confirm your password', confirmEl);
+        if (passwordEl.value !== confirmEl.value) return fail('Passwords do not match', confirmEl);
+
+        // Demo success. Replace with real submit logic.
+        alert('Account created successfully!');
+        // window.location.href = 'index.html';
+      });
+
+      // Live password strength indicator (simple heuristic)
+      passwordEl.addEventListener('input', () => {
+        const v = passwordEl.value;
+        const score = calcStrength(v);
+        strengthBar.style.width = score.width;
+        strengthBar.style.background = score.color;
+      });
+
+      function calcStrength(v) {
+        let score = 0;
+        if (v.length >= 8) score++;
+        if (/[A-Z]/.test(v)) score++;
+        if (/[a-z]/.test(v)) score++;
+        if (/\d/.test(v)) score++;
+        if (/[^A-Za-z0-9]/.test(v)) score++;
+
+        if (score <= 2) return { width: '33%', color: 'var(--nova-pink)' };
+        if (score === 3) return { width: '66%', color: '#f6c94c' };
+        return { width: '100%', color: 'var(--neon-teal)' };
+      }
+
+      function fail(message, input) {
+        showError(message);
+        markInvalid(input);
+        return false;
+      }
+
+      function showError(message) {
+        const container = document.getElementById('auth-errors');
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'auth-error';
+        errorDiv.setAttribute('role', 'alert');
+        errorDiv.setAttribute('aria-live', 'assertive');
+        errorDiv.style.color = 'var(--nova-pink)';
+        errorDiv.style.marginBottom = '1rem';
+        errorDiv.textContent = message;
+        container.prepend(errorDiv);
+      }
+
+      function clearAuthErrors() {
+        document.querySelectorAll('.auth-error').forEach(el => el.remove());
+        document.querySelectorAll('[aria-invalid="true"]').forEach(el => el.setAttribute('aria-invalid', 'false'));
+      }
+
+      function markInvalid(input) {
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>

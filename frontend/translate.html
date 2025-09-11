@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>विदुषी</title>
+
+  <!-- Fonts (Devanagari + Latin) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/style.css"/>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+
+  <style>
+    /* Page-specific minimal styles (most styles consolidated in style.css) */
+
+    .translation-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .translation-header h2 {
+      color: var(--neon-teal);
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .input-methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .method-card {
+      background: var(--surface-01);
+      border-radius: var(--radius-20);
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+      backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .method-card:hover {
+      border-color: var(--neon-teal);
+      transform: translateY(-5px);
+    }
+
+    .method-card i {
+      font-size: 2.5rem;
+      color: var(--nova-pink);
+      margin-bottom: 1rem;
+    }
+
+    .translation-io {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+
+    .translation-pane {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .input-methods { grid-template-columns: 1fr; }
+      .translation-io { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating background glows -->
+  <div class="floating-glow glow-1"></div>
+  <div class="floating-glow glow-2"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Primary">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="blogs.html" class="nav-link">Prabodhan</a>
+    <a href="translate.html" class="nav-link">Translate</a>
+    <a href="history.html" class="nav-link">History</a>
+    <a href="grammar.html" class="nav-link">Grammar</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="signin.html" class="nav-link">Sign In</a>
+  </nav>
+
+  <div class="main-container">
+    <header class="translation-header">
+      <h2><span lang="sa">संस्कृत</span> → English Translation</h2>
+      <p>Choose your input method and begin your linguistic journey</p>
+    </header>
+
+    <!-- Input methods -->
+    <section class="input-methods" aria-labelledby="input-methods-title">
+      <h3 id="input-methods-title" class="visually-hidden">Input Methods</h3>
+
+      <div class="method-card" tabindex="0" role="button" aria-pressed="false" aria-label="Use text input method">
+        <i class="fas fa-keyboard" aria-hidden="true"></i>
+        <h4>Text Input</h4>
+        <p>Direct text entry</p>
+      </div>
+
+      <div class="method-card" tabindex="0" role="button" aria-pressed="false" aria-label="Use file upload method">
+        <i class="fas fa-file-upload" aria-hidden="true"></i>
+        <h4>File Upload</h4>
+        <p>PDF/DOC/TXT formats</p>
+      </div>
+
+      <div class="method-card" tabindex="0" role="button" aria-pressed="false" aria-label="Use image scan method">
+        <i class="fas fa-camera" aria-hidden="true"></i>
+        <h4>Image Scan</h4>
+        <p>OCR technology</p>
+      </div>
+    </section>
+
+    <!-- Translation IO -->
+    <section class="translation-io" aria-labelledby="translation-io-title">
+      <h3 id="translation-io-title" class="visually-hidden">Translation Input and Output</h3>
+
+      <div class="translation-pane">
+        <label class="visually-hidden" for="sanskrit-input">Sanskrit Input</label>
+        <textarea id="sanskrit-input"
+                  class="sanskrit-input"
+                  placeholder="अत्र संस्कृतं लिखतु..."
+                  spellcheck="false"
+                  aria-label="Sanskrit input"
+                  aria-describedby="sanskrit-help"></textarea>
+        <small id="sanskrit-help" class="visually-hidden">Type or paste Sanskrit text for translation</small>
+      </div>
+
+      <div class="translation-pane">
+        <div class="translation-output" role="region" aria-live="polite" aria-label="English translation output">
+          <div class="output-text" id="english-text"></div>
+        </div>
+        <div class="analysis-grid" id="word-analysis" aria-label="Word analysis"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/script.js" defer></script>
+  <script>
+    // Page bootstrapping: connect cards and textarea with global handlers if not auto-bound
+    document.addEventListener('DOMContentLoaded', () => {
+      // Bind method cards if not bound by initTranslatePage
+      const cards = document.querySelectorAll('.method-card');
+      if (cards.length && !cards[0].dataset.bound) {
+        cards.forEach(card => {
+          card.dataset.bound = 'true';
+          card.addEventListener('click', () => {
+            document.querySelectorAll('.method-card').forEach(c => {
+              c.style.borderColor = 'transparent';
+              c.setAttribute('aria-pressed', 'false');
+            });
+            card.style.borderColor = 'var(--neon-teal)';
+            card.setAttribute('aria-pressed', 'true');
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              card.click();
+            }
+          });
+        });
+      }
+
+      // Bind textarea live demo if not bound by initTranslatePage
+      const ta = document.getElementById('sanskrit-input');
+      const out = document.getElementById('english-text');
+      const analysis = document.getElementById('word-analysis');
+      if (ta && out && !ta.dataset.bound) {
+        ta.dataset.bound = 'true';
+        const update = () => {
+          out.textContent = ta.value.split('').reverse().join('');
+          // Simple analysis demo
+          const text = ta.value.trim();
+          if (!text) {
+            analysis.innerHTML = '<div class="card" style="padding:1rem;opacity:.85">No input yet. Type Sanskrit to see analysis.</div>';
+            return;
+          }
+          const parts = text.split(/\s+/);
+          analysis.innerHTML = parts.map(w => `
+            <div class="word-card">
+              <div class="word-header">
+                <span class="sanskrit-word">${escapeHTML(w)}</span>
+                <span class="word-type">${getRandomWordType()}</span>
+              </div>
+              <div class="word-details">
+                <div class="detail">Root: ${getRandomRoot()}</div>
+                <div class="detail">Case: ${getRandomCase()}</div>
+              </div>
+            </div>
+          `).join('');
+        };
+        ta.addEventListener('input', update);
+        update();
+      }
+
+      // Demo helpers (duplicated here to ensure page works if script.js doesn't define them yet)
+      function getRandomWordType() {
+        const types = ['Noun', 'Verb', 'Adjective', 'Pronoun'];
+        return types[Math.floor(Math.random() * types.length)];
+      }
+      function getRandomRoot() {
+        const roots = ['√कृ', '√गम्', '√दृश्', '√भू'];
+        return roots[Math.floor(Math.random() * roots.length)];
+      }
+      function getRandomCase() {
+        const cases = ['Nominative', 'Accusative', 'Instrumental', 'Dative'];
+        return cases[Math.floor(Math.random() * cases.length)];
+      }
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+    });
+  </script>
+</body>
+</html>

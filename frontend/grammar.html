@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>विदुषी</title>
+
+  <!-- Fonts (Devanagari + Latin) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/style.css"/>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+
+  <style>
+    /* Page-specific minimal styles (most consolidated in style.css) */
+    .grammar-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .grammar-header h2 {
+      color: var(--neon-teal);
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .rules-accordion {
+      background: var(--surface-01);
+      border-radius: var(--radius-20);
+      padding: 2rem;
+      border: 1px solid var(--teal-border-10);
+      backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .rule-card {
+      background: rgba(11, 12, 16, 0.4);
+      border: 1px solid var(--teal-border-10);
+      border-radius: var(--radius-15);
+      margin-bottom: 1.5rem;
+      transition: all 0.3s;
+      overflow: hidden;
+    }
+
+    .rule-card:hover {
+      border-color: var(--neon-teal);
+    }
+
+    .rule-header {
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .rule-title {
+      color: var(--neon-teal);
+      font-size: 1.1rem;
+    }
+
+    .rule-icon {
+      color: var(--stardust);
+      transition: transform 0.3s;
+    }
+
+    .rule-content {
+      padding: 0 1.5rem 1.5rem;
+      display: none;
+    }
+
+    .rule-card.active .rule-content {
+      display: block;
+      animation: slideDown 0.25s ease;
+    }
+
+    .rule-card.active .rule-icon {
+      transform: rotate(180deg);
+    }
+
+    .grammar-example {
+      background: rgba(255,255,255,0.02);
+      border-radius: var(--radius-15);
+      padding: 1.25rem;
+      margin: 1rem 0 0;
+      border: 1px solid var(--teal-border-10);
+    }
+
+    .sanskrit-rule {
+      color: var(--nova-pink);
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+      border-left: 3px solid var(--nova-pink);
+      padding-left: 1rem;
+    }
+
+    .rule-visualization {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .visual-card {
+      background: rgba(94, 244, 214, 0.05);
+      border-radius: var(--radius-15);
+      padding: 1rem;
+      text-align: center;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+
+    .visual-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--neon-teal);
+    }
+
+    .visual-text {
+      color: var(--neon-teal);
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .visual-desc {
+      color: var(--stardust);
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .rule-title { font-size: 1rem; }
+      .visual-text { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background glows -->
+  <div class="floating-glow glow-1"></div>
+  <div class="floating-glow glow-2"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Primary">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="blogs.html" class="nav-link">Prabodhan</a>
+    <a href="translate.html" class="nav-link">Translate</a>
+    <a href="history.html" class="nav-link">History</a>
+    <a href="grammar.html" class="nav-link">Grammar</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="signin.html" class="nav-link">Sign In</a>
+  </nav>
+
+  <div class="main-container">
+    <header class="grammar-header">
+      <h2><span lang="sa">संस्कृत व्याकरणम्</span></h2>
+      <p>Explore the intricate rules of Sanskrit grammar</p>
+    </header>
+
+    <section class="rules-accordion" aria-labelledby="rules-title">
+      <h3 id="rules-title" class="visually-hidden">Grammar Rules Accordion</h3>
+
+      <!-- Sandhi Rule -->
+      <article class="rule-card">
+        <div class="rule-header" role="button" tabindex="0" aria-expanded="false" aria-controls="sandhi">
+          <h4 class="rule-title"><span lang="sa">सन्धि प्रकरणम्</span> (Phonetic Combinations)</h4>
+          <i class="fas fa-chevron-down rule-icon" aria-hidden="true"></i>
+        </div>
+        <div class="rule-content" id="sandhi">
+          <div class="grammar-example">
+            <p class="sanskrit-rule"><span lang="sa">स्वरसन्धेः नियमाः</span></p>
+            <div class="rule-visualization">
+              <div class="visual-card">
+                <div class="visual-text"><span lang="sa">अ + इ = अय्</span></div>
+                <div class="visual-desc">Guna Sandhi</div>
+              </div>
+              <div class="visual-card">
+                <div class="visual-text"><span lang="sa">सः + अपि = सोऽपि</span></div>
+                <div class="visual-desc">Visarga Sandhi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Vibhakti Rule -->
+      <article class="rule-card">
+        <div class="rule-header" role="button" tabindex="0" aria-expanded="false" aria-controls="vibhakti">
+          <h4 class="rule-title"><span lang="sa">विभक्ति प्रकरणम्</span> (Case Endings)</h4>
+          <i class="fas fa-chevron-down rule-icon" aria-hidden="true"></i>
+        </div>
+        <div class="rule-content" id="vibhakti">
+          <div class="grammar-example">
+            <p class="sanskrit-rule"><span lang="sa">प्रथमा विभक्तिः</span></p>
+            <div class="rule-visualization">
+              <div class="visual-card">
+                <div class="visual-text"><span lang="sa">रामः</span></div>
+                <div class="visual-desc">Nominative Case</div>
+              </div>
+              <div class="visual-card">
+                <div class="visual-text"><span lang="sa">रामेण</span></div>
+                <div class="visual-desc">Instrumental Case</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Dhatu Rule -->
+      <article class="rule-card">
+        <div class="rule-header" role="button" tabindex="0" aria-expanded="false" aria-controls="dhatu">
+          <h4 class="rule-title"><span lang="sa">धातु प्रकरणम्</span> (Verbal Roots)</h4>
+          <i class="fas fa-chevron-down rule-icon" aria-hidden="true"></i>
+        </div>
+        <div class="rule-content" id="dhatu">
+          <div class="grammar-example">
+            <p class="sanskrit-rule"><span lang="sa">√भू धातुः</span></p>
+            <div class="rule-visualization">
+              <div class="visual-card">
+                <div class="visual-text"><span lang="sa">भवति</span></div>
+                <div class="visual-desc">Present Tense</div>
+              </div>
+              <div class="visual-card">
+                <div class="visual-text"><span lang="sa">भविष्यति</span></div>
+                <div class="visual-desc">Future Tense</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/script.js" defer></script>
+  <script>
+    // Page bootstrap to ensure interactions work if global init didn't bind yet
+    document.addEventListener('DOMContentLoaded', () => {
+      const headers = document.querySelectorAll('.rule-header');
+      if (!headers.length) return;
+
+      function openOnly(card) {
+        document.querySelectorAll('.rule-card').forEach(c => {
+          if (c !== card) {
+            c.classList.remove('active');
+            const h = c.querySelector('.rule-header');
+            if (h) h.setAttribute('aria-expanded', 'false');
+            const icon = c.querySelector('.rule-icon');
+            if (icon) icon.style.transform = 'rotate(0deg)';
+          }
+        });
+      }
+
+      headers.forEach(h => {
+        if (h.dataset.bound) return;
+        h.dataset.bound = 'true';
+
+        h.addEventListener('click', () => {
+          const card = h.closest('.rule-card');
+          const isActive = card.classList.contains('active');
+          if (isActive) {
+            card.classList.remove('active');
+            h.setAttribute('aria-expanded', 'false');
+          } else {
+            openOnly(card);
+            card.classList.add('active');
+            h.setAttribute('aria-expanded', 'true');
+          }
+          const icon = card.querySelector('.rule-icon');
+          if (icon) icon.style.transform = card.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+
+        h.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            h.click();
+          }
+        });
+      });
+
+      // Entrance animation for visual cards (if global wasn't applied)
+      const visuals = document.querySelectorAll('.visual-card');
+      if (visuals.length) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.style.opacity = 1;
+              en.target.style.transform = 'translateY(0)';
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        visuals.forEach(card => {
+          card.style.opacity = 0;
+          card.style.transform = 'translateY(20px)';
+          card.style.transition = 'all 0.4s ease-out';
+          io.observe(card);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>विदुषी · प्रबोधन</title>
+
+  <!-- Fonts (Devanagari + Latin) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/style.css"/>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+</head>
+<body>
+  <!-- Floating background glows -->
+  <div class="floating-glow glow-1"></div>
+  <div class="floating-glow glow-2"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Primary">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="blogs.html" class="nav-link">Prabodhan</a>
+    <a href="translate.html" class="nav-link">Translate</a>
+    <a href="history.html" class="nav-link">History</a>
+    <a href="grammar.html" class="nav-link">Grammar</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="signin.html" class="nav-link">Sign In</a>
+  </nav>
+
+  <!-- Main container with proper class -->
+  <main class="main-container blogs-page">
+    <!-- Page Header: प्रबोधन with proper styling -->
+    <!-- Page Header: प्रबोधन with proper styling -->
+<header class="blogs-header">
+  <h2><span lang="sa">प्रबोधन</span></h2>
+  
+  <p class="blogs-subtitle">
+    <span lang="sa">तमसो मा ज्योतिर्गमय</span>
+  </p>
+  
+  <p class="blogs-intro">
+    "प्रबोधन" is Vidushi's space for reflective essays, research notes, and curated readings
+    on Sanskrit language, literature, and thought—published in both Hindi and English.
+    Here, posts illuminate grammar in practice, trace literary traditions, and connect
+    classical insights with contemporary understanding, guiding learners from uncertainty
+    to clarity—towards the light of knowledge.
+  </p>
+</header>
+
+
+    <!-- Toolbar: Search + Filters (now properly centered) -->
+    <section class="blogs-toolbar" aria-labelledby="blogs-toolbar-title">
+      <h3 id="blogs-toolbar-title" class="visually-hidden">Search and filter blog posts</h3>
+
+      <div>
+        <label class="visually-hidden" for="blog-search">Search blog posts</label>
+        <input id="blog-search" type="text" class="search-input" placeholder="Search posts, authors, keywords..." aria-label="Search blog posts"/>
+      </div>
+
+      <div>
+        <label class="visually-hidden" for="blog-language">Filter by language</label>
+        <select id="blog-language" class="select-input" aria-label="Filter by language">
+          <option value="all" selected>All Languages</option>
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="visually-hidden" for="blog-category">Filter by category</label>
+        <select id="blog-category" class="select-input" aria-label="Filter by category">
+          <option value="all" selected>All Categories</option>
+          <option value="grammar">Grammar</option>
+          <option value="literature">Literature</option>
+          <option value="history">History</option>
+          <option value="philosophy">Philosophy</option>
+          <option value="science">Science & Technology</option>
+        </select>
+      </div>
+
+      <div>
+        <button id="blog-apply" class="action-btn" type="button" aria-label="Apply filters">
+          <i class="fas fa-filter" aria-hidden="true"></i> Apply
+        </button>
+      </div>
+    </section>
+
+    <!-- Blogs Grid: Now shows exactly 2 per row -->
+    <section class="blogs-grid" id="blogs-grid" aria-live="polite" aria-label="Blog posts list">
+      
+      <!-- English Literature Post -->
+      <article class="blog-card" data-lang="en" data-category="literature">
+        <div class="blog-meta">
+          <span class="blog-badge"><i class="fas fa-language" aria-hidden="true"></i> English</span>
+          <span class="blog-badge"><i class="fas fa-tags" aria-hidden="true"></i> Literature</span>
+          <time datetime="2024-08-05">Aug 5, 2024</time>
+        </div>
+        <h3 class="blog-title">Kalidasa's Aesthetics: Understanding Rasa Through <span lang="sa">अभिज्ञानशाकुन्तलम्</span></h3>
+        <p class="blog-excerpt">A gentle introduction to rasa theory as reflected in Kalidasa's drama, exploring how emotions are cultivated and experienced through theatrical performance and poetic language.</p>
+        <div class="blog-footer">
+          <span>by Ananya Desai</span>
+          <a class="blog-link" href="#" aria-label="Read more about Kalidasa's Aesthetics">
+            Read more <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- Hindi Grammar Post -->
+      <article class="blog-card" data-lang="hi" data-category="grammar">
+        <div class="blog-meta">
+          <span class="blog-badge"><i class="fas fa-language" aria-hidden="true"></i> हिन्दी</span>
+          <span class="blog-badge"><i class="fas fa-tags" aria-hidden="true"></i> Grammar</span>
+          <time datetime="2024-08-12">12 अगस्त, 2024</time>
+        </div>
+        <h3 class="blog-title"><span lang="sa">सन्धि</span> की समझ: उच्चारण और अर्थ में सूक्ष्म बदलाव</h3>
+        <p class="blog-excerpt">इस लेख में हम स्वर-सन्धि और विसर्ग-सन्धि की सरल व्याख्या तथा उदाहरनों के साथ अभ्यास करेंगे। संधि नियमों की गहरी समझ से संस्कृत पठन-पाठन में सुविधा होती है।</p>
+        <div class="blog-footer">
+          <span>लेखक: राजीव पटेल</span>
+          <a class="blog-link" href="#" aria-label="लेख पढ़ें">
+            आगे पढ़ें <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- English History Post -->
+      <article class="blog-card" data-lang="en" data-category="history">
+        <div class="blog-meta">
+          <span class="blog-badge"><i class="fas fa-language" aria-hidden="true"></i> English</span>
+          <span class="blog-badge"><i class="fas fa-tags" aria-hidden="true"></i> History</span>
+          <time datetime="2024-09-01">Sep 1, 2024</time>
+        </div>
+        <h3 class="blog-title">The Journey of Sanskrit Manuscripts: From Palm Leaves to Digital Archives</h3>
+        <p class="blog-excerpt">Tracing the preservation of Sanskrit texts through centuries and the modern digitization efforts that bring ancient wisdom to readers worldwide through technology.</p>
+        <div class="blog-footer">
+          <span>by Dr. Sanskriti Sharma</span>
+          <a class="blog-link" href="#" aria-label="Read more about Sanskrit manuscripts preservation">
+            Read more <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- Hindi Philosophy Post -->
+      <article class="blog-card" data-lang="hi" data-category="philosophy">
+        <div class="blog-meta">
+          <span class="blog-badge"><i class="fas fa-language" aria-hidden="true"></i> हिन्दी</span>
+          <span class="blog-badge"><i class="fas fa-tags" aria-hidden="true"></i> Philosophy</span>
+          <time datetime="2024-09-10">10 सितम्बर, 2024</time>
+        </div>
+        <h3 class="blog-title"><span lang="sa">धर्म</span> का विमर्श: नीतिशास्त्र और समाज</h3>
+        <p class="blog-excerpt">उपनिषदों और नीतिशास्त्र के आलोक में धर्म की संकल्पना और उसके सामाजिक आयामों पर चर्चा। वैदिक परंपरा में धर्म केवल व्यक्तिगत नहीं बल्कि सामुदायिक कल्याण का विषय है।</p>
+        <div class="blog-footer">
+          <span>लेखक: अनन्या देसाई</span>
+          <a class="blog-link" href="#" aria-label="लेख पढ़ें">
+            आगे पढ़ें <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- Science & Technology Post (English) -->
+<article class="blog-card" data-lang="en" data-category="science">
+  <div class="blog-meta">
+    <span class="blog-badge"><i class="fas fa-language" aria-hidden="true"></i> English</span>
+    <span class="blog-badge"><i class="fas fa-tags" aria-hidden="true"></i> Science & Technology</span>
+    <time datetime="2024-09-15">Sep 15, 2024</time>
+  </div>
+  <h3 class="blog-title">Digital Sanskrit: AI and Machine Learning in Ancient Text Processing</h3>
+  <p class="blog-excerpt">Exploring how modern computational linguistics and neural networks are revolutionizing Sanskrit text analysis, OCR, and automated translation systems.</p>
+  <div class="blog-footer">
+    <span>by Rajeev Patel</span>
+    <a class="blog-link" href="#" aria-label="Read more about Digital Sanskrit">
+      Read more <i class="fas fa-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</article>
+
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>
